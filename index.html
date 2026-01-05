@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EchoSafe — Anonymous Advice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+  color: #fff;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 25px;
+  background: rgba(0,0,0,0.45);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: #ffd369;
+  border-radius: 50%;
+  position: relative;
+}
+
+.logo-icon::after {
+  content: "💬";
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  font-size: 18px;
+}
+
+.logo h2 {
+  margin: 0;
+  color: #ffd369;
+}
+
+nav a {
+  color: #fff;
+  margin-left: 16px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: #ffd369;
+}
+
+/* SECTIONS */
+section {
+  padding: 60px 20px;
+}
+
+.center {
+  text-align: center;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* HERO */
+.hero h1 {
+  font-size: 2.8rem;
+  color: #ffd369;
+}
+
+.hero p {
+  opacity: 0.85;
+  max-width: 600px;
+  margin: 10px auto;
+}
+
+/* FORM */
+.form-box {
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 16px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+select, textarea, button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+}
+
+textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+button {
+  background: #ffd369;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffb703;
+}
+
+/* POSTS */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.post {
+  background: rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.category {
+  font-size: 0.8rem;
+  color: #ffd369;
+  margin-bottom: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.actions button {
+  flex: 1;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* REPLIES */
+.reply-box {
+  margin-top: 12px;
+}
+
+.reply {
+  background: rgba(0,0,0,0.35);
+  padding: 8px;
+  border-radius: 8px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+/* FOOTER */
+footer {
+  background: rgba(0,0,0,0.55);
+  padding: 35px 20px;
+  margin-top: 60px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+footer h4 {
+  color: #ffd369;
+}
+
+footer p, footer a {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  color: #fff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #ffd369;
+}
+
+.credit {
+  text-align: center;
+  margin-top: 25px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon"></div>
+    <h2>EchoSafe</h2>
+  </div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#post">Post</a>
+    <a href="#community">Community</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<section id="home" class="hero center">
+  <h1>Your Voice Is Safe Here</h1>
+  <p>EchoSafe is an anonymous space where people share problems, support each other, and stay judgment-free.</p>
+</section>
+
+<section id="post">
+  <div class="container">
+    <div class="form-box">
+      <h2 class="center">Share Anonymously</h2>
+      <select id="category">
+        <option>Life</option>
+        <option>Love</option>
+        <option>School</option>
+        <option>Money</option>
+        <option>Mental Health</option>
+      </select>
+      <textarea id="text" placeholder="Write what’s on your mind..."></textarea>
+      <button onclick="addPost()">Post</button>
+    </div>
+  </div>
+</section>
+
+<section id="community">
+  <div class="container">
+    <h2 class="center">Community Voices</h2>
+    <div class="posts-grid" id="posts"></div>
+  </div>
+</section>
+
+<section id="about" class="center">
+  <h2>About EchoSafe</h2>
+  <p>EchoSafe was built to give people a safe place to speak, feel heard, and support one another anonymously.</p>
+</section>
+
+<footer>
+  <div class="footer-grid container">
+    <div>
+      <h4>EchoSafe</h4>
+      <p>Speak freely. Support kindly.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#home">Home</a><br>
+      <a href="#post">Post</a><br>
+      <a href="#community">Community</a>
+    </div>
+    <div>
+      <h4>Values</h4>
+      <p>Anonymity</p>
+      <p>Respect</p>
+      <p>Support</p>
+    </div>
+  </div>
+
+  <div class="credit">
+    Developed by <strong>Yinkajotter</strong>
+  </div>
+</footer>
+
+<script>
+let posts = JSON.parse(localStorage.getItem("posts")) || [];
+const postsDiv = document.getElementById("posts");
+
+function renderPosts() {
+  postsDiv.innerHTML = "";
+  posts.slice().reverse().forEach((post, i) => {
+    const div = document.createElement("div");
+    div.className = "post";
+    div.innerHTML = `
+      <div class="category">${post.category}</div>
+      <p>${post.text}</p>
+      <div class="actions">
+        <button onclick="likePost(${i})">❤️ ${post.likes}</button>
+        <button onclick="toggleReply(${i})">💬 Reply</button>
+      </div>
+      <div class="reply-box" id="reply${i}" style="display:none;">
+        <textarea id="replyText${i}" placeholder="Write advice..."></textarea>
+        <button onclick="addReply(${i})">Send</button>
+        ${post.replies.map(r => `<div class="reply">${r}</div>`).join("")}
+      </div>
+    `;
+    postsDiv.appendChild(div);
+  });
+}
+
+function addPost() {
+  const text = document.getElementById("text").value.trim();
+  const category = document.getElementById("category").value;
+  if (!text) return alert("Please write something");
+
+  posts.push({ text, category, likes: 0, replies: [] });
+  localStorage.setItem("posts", JSON.stringify(posts));
+  document.getElementById("text").value = "";
+  renderPosts();
+}
+
+function likePost(i) {
+  posts[i].likes++;
+  localStorage.setItem("posts", JSON.stringify(posts));
+  renderPosts();
+}
+
+function toggleReply(i) {
+  const box = document.getElementById("reply"+i);
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function addReply(i) {
+  const input = document.getElementById("replyText"+i);
+  if (!input.value.trim()) return;
+  posts[i].replies.push(input.value);
+  localStorage.setItem("posts", JSON.stringify(posts));
+  renderPosts();
+}
+
+renderPosts();
+</script>
+
+</body>
+</html>
